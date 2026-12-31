@@ -41,3 +41,5 @@ apps/web/dist/
 worktrees/
 .agents/worktrees/
 .typert-*/
+.dsh-home/
+integrations/reverse-stack/**/__pycache__/

@@ -1,0 +1,6 @@
+# Default preset for the REVA × Karyo reverse-stack build.
+# User layers and overlays win over the web-app bundle, so this selects the
+# custom reverse preset without editing shipped packs.
+- id: agent-presets
+  config:
+    default: reva-karyo

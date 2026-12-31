@@ -19,6 +19,22 @@ click auto-discovers your models and you're running.
 
 ---
 
+## Effortless: REVA × Karyo reverse stack
+
+This checkout adds the REVA/REA workbench, Karyo Windows PE lifting/patching/replay,
+AliasMode browser profiles, Bun AOT recovery and Surface DuoPlus cloud-phone tools as
+first-class MCP servers under a dedicated `reva-karyo` preset.
+
+```sh
+./integrations/reverse-stack/run.sh
+```
+
+See [`integrations/reverse-stack/README.md`](integrations/reverse-stack/README.md) for
+the tool list, environment variables, verification rules and limits. The upstream
+quick start below still applies to the base harness.
+
+---
+
 ## Screenshots
 
 | Workspace | Provider cards |

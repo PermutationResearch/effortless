@@ -1,0 +1,3 @@
+name: "REVA · Karyo Reverse Mode"
+description: "Reverse-engineering and authorized security agent with REVA/REA, Karyo Windows PE lifting/patching/replay, AliasMode browser profiles, Bun AOT recovery, and DuoPlus cloud-phone inventory/control."
+order: 0
