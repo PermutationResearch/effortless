@@ -6,6 +6,15 @@ agent preset, and bundled skills.
 
 ## Run
 
+From a clean clone, prepare the submodules, workspace dependencies and Karyo
+native build once:
+
+```sh
+./integrations/reverse-stack/bootstrap.sh
+```
+
+Then launch the harness:
+
 ```sh
 ./integrations/reverse-stack/run.sh --port 2323
 ```
@@ -29,6 +38,11 @@ reports.
 
 ## What is included
 
+The engines are pinned as git submodules under `integrations/reverse-stack/engines/`:
+
+- `engines/karyo` — https://github.com/PermutationResearch/effortless-karyo
+- `engines/reva` — https://github.com/PermutationResearch/effortless-reva
+
 | Bridge | Server name | Tools |
 | --- | --- | --- |
 | Karyo | `karyo` | `karyo_info`, `karyo_language`, `karyo_trace_cfg`, `karyo_functions`, `karyo_lift`, `karyo_seh`, `karyo_patch`, `karyo_clean_pe`, `karyo_replay` |
@@ -47,6 +61,8 @@ The model sees them as `mcp__karyo__*`, `mcp__reva__*`, `mcp__aliasmode__*`,
   `pentest` preset and extended with the MCP rows and skill root.
 - `integrations/reverse-stack/mcp/` — host-side stdio MCP bridges (Karyo copy adds
   `karyo_language` and `karyo_trace_cfg`).
+- `integrations/reverse-stack/engines/karyo/` and `engines/reva/` — pinned Karyo and
+  REVA engine submodules.
 - `integrations/reverse-stack/skills/` — Karyo, REVA, Bun AOT, unbuned, AliasMode, DuoPlus and
   reverse-router skills.
 - `integrations/reverse-stack/tools/unbuned/` — vendored MIT `vibheksoni/unbuned`
@@ -54,6 +70,10 @@ The model sees them as `mcp__karyo__*`, `mcp__reva__*`, `mcp__aliasmode__*`,
 - `integrations/reverse-stack/default.patch.yml` — selects `reva-karyo` as the default
   preset when passed via `--patch`.
 - `integrations/reverse-stack/run.sh` — launcher with path setup.
+- `integrations/reverse-stack/bootstrap.sh` — initializes submodules, installs workspace
+  dependencies, builds Karyo when needed and installs REVA dependencies.
+- `integrations/reverse-stack/demo.py` — offline end-to-end demo over the Karyo and
+  unbuned MCP bridges.
 
 ## Routing and verification rules
 
@@ -75,14 +95,14 @@ The model sees them as `mcp__karyo__*`, `mcp__reva__*`, `mcp__aliasmode__*`,
 Limited to what each backend supports: Karyo is PE x86/x64 (plus its minimal ELF seed),
 REVA tools depend on its server/session, AliasMode requires its Local API, DuoPlus needs
 an API key and a powered-on/HTTP-enabled phone for Gateway calls. The stack paths in
-`run.sh` default to the sibling `gate/karyo` checkout; set `REVERSE_STACK_ROOT` and
-`KARYO_HOME` to relocate.
+`run.sh` prefer a sibling `gate/karyo` checkout when present and otherwise use the
+pinned `engines/karyo` submodule; set `REVERSE_STACK_ROOT` and `KARYO_HOME` to relocate.
 
 ## Environment
 
 - `REVERSE_PYTHON` selects the child interpreter (default `python3.12` when present,
   because the sibling Karyo build is a CPython 3.12 extension).
-- `KARYO_HOME` overrides the sibling Karyo checkout path.
+- `KARYO_HOME` overrides the sibling/submodule Karyo checkout path.
 - `REVERSE_INPUT_ROOT` is the file boundary for Karyo/Bun AOT path-based tools; it
   defaults to the invoking working directory.
 - `UNBUNED_HOME` overrides the vendored `tools/unbuned` checkout.
@@ -95,6 +115,9 @@ an API key and a powered-on/HTTP-enabled phone for Gateway calls. The stack path
   to boot the web surface; `dsh web: http://127.0.0.1:<port>` is the ready line.
 - `integrations/reverse-stack/tests/test_reverse_stack.py` tests the MCP bridges and
   preset wiring offline.
+- `integrations/reverse-stack/demo.py` runs the offline Karyo + unbuned end-to-end demo.
+- `.github/workflows/effortless.yml` runs the clean-clone check: submodules, Karyo build,
+  `pnpm install`, reverse-stack tests, the offline demo and `pnpm build`.
 - The fork declares the missing `@pentest-harness/dsh-client-ui-workflow` bundle
   dependency in `packages/bundle/web-app/package.json`; without it the web profile
   fails at loader import time on this source tree.

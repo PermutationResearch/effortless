@@ -26,6 +26,7 @@ AliasMode browser profiles, Bun AOT recovery and Surface DuoPlus cloud-phone too
 first-class MCP servers under a dedicated `reva-karyo` preset.
 
 ```sh
+./integrations/reverse-stack/bootstrap.sh
 ./integrations/reverse-stack/run.sh
 ```
 

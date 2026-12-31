@@ -147,6 +147,14 @@ class ReverseStackTests(unittest.TestCase):
 
     def test_karyo_mcp_language_and_trace_tools(self):
         karyo_python = shutil.which("python3.12") or sys.executable
+        karyo_home = next(
+            (candidate for candidate in (
+                STACK.parents[2] / "gate" / "karyo",
+                STACK / "engines" / "karyo",
+            ) if (candidate / "python" / "karyo").is_dir()),
+            None,
+        )
+        self.assertIsNotNone(karyo_home, "Karyo checkout not found; init submodules")
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             sample = FIXTURES / "test.exe"
@@ -165,7 +173,7 @@ class ReverseStackTests(unittest.TestCase):
                 MCP / "karyo_mcp.py",
                 requests,
                 env={
-                    "KARYO_HOME": str(STACK.parents[2] / "gate" / "karyo"),
+                    "KARYO_HOME": str(karyo_home),
                     "KARYO_INPUT_ROOT": str(FIXTURES),
                     "KARYO_MCP_WORKSPACE": directory,
                     "REVERSE_PYTHON": karyo_python,

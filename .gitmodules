@@ -1,0 +1,8 @@
+[submodule "integrations/reverse-stack/engines/karyo"]
+	path = integrations/reverse-stack/engines/karyo
+	url = https://github.com/PermutationResearch/effortless-karyo.git
+	branch = main
+[submodule "integrations/reverse-stack/engines/reva"]
+	path = integrations/reverse-stack/engines/reva
+	url = https://github.com/PermutationResearch/effortless-reva.git
+	branch = main
